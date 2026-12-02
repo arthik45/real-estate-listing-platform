@@ -11,6 +11,7 @@ export const validate = (schema: ZodType) => {
     ) => {
 
         const result = schema.safeParse(req.body);
+        console.log("result", result)
 
         if (!result.success) {
 

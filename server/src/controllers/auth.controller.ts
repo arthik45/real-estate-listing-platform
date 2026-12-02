@@ -9,6 +9,7 @@ export const register = async (req: Request, res: Response) => {
 
         // Get validated data from request
         const { name, email, password } = req.body;
+        console.log(name,email)
 
         const user = await registerUser({
             name,
