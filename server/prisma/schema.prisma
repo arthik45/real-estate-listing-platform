@@ -13,32 +13,95 @@ enum Role {
 }
 
 model User {
-  id           String   @id @default(uuid())
+  id           String @id @default(uuid())
   name         String
-  email        String   @unique
+  email        String @unique
   passwordHash String
-  role         Role     @default(USER)
+  role         Role   @default(USER)
 
-  sessions     RefreshSession[]
+  properties Property[]
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  sessions RefreshSession[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model RefreshSession {
-  id         String   @id @default(uuid())
-  tokenHash  String   @unique
-  expiresAt  DateTime
-  revokedAt  DateTime?
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
 
-  userAgent  String?
-  ipAddress  String?
+  userAgent String?
+  ipAddress String?
 
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  createdAt  DateTime @default(now())
+  createdAt DateTime @default(now())
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+enum PropertyType {
+  APARTMENT
+  VILLA
+  INDEPENDENT_HOUSE
+  PLOT
+  COMMERCIAL
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  SOLD
+  RENTED
+}
+
+model Property {
+  id          String @id @default(uuid())
+  title       String
+  description String @db.Text
+
+  price    Decimal @db.Decimal(15, 2)
+  city     String
+  location String
+  address  String?
+
+  propertyType PropertyType
+  bedrooms     Int
+  bathrooms    Int
+  areaSqft     Decimal      @db.Decimal(10, 2)
+
+  status PropertyStatus @default(AVAILABLE)
+
+  images PropertyImage[]
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([city, status])
+  @@index([propertyType, status])
+  @@index([price])
+  @@index([bedrooms])
+  @@index([ownerId])
+  @@index([createdAt])
+}
+
+model PropertyImage {
+  id       String  @id @default(uuid())
+  imageUrl String
+  publicId String?
+  position Int     @default(0)
+
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([propertyId])
 }

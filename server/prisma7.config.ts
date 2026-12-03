@@ -1,7 +1,11 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { defineConfig } from "prisma/config";
+
+dotenv.config({ path: "./.env", override: true });
+
 console.log("CONFIG FILE LOADED");
 console.log("DATABASE URL:", process.env.DATABASE_URL);
+
 export default defineConfig({
   schema: "prisma/schema.prisma",
 
@@ -10,6 +14,6 @@ export default defineConfig({
   },
 
   datasource: {
-    url: process.env.DATABASE_URL
+    url: process.env.DATABASE_URL!
   }
 });

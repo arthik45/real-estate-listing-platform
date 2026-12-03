@@ -7,6 +7,7 @@ import cors from "cors";
 import helmet from "helmet";
 
 import authRoutes from "./routes/auth.routes.js";
+import propertyRoutes from "./routes/property.routes.js";
 
 const app = express();
 
@@ -21,8 +22,10 @@ app.use(express.json());
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+app.use("/api/properties", propertyRoutes);
 
 // Health check
+
 app.get("/", (req, res) => {
     res.json({
         success: true,
