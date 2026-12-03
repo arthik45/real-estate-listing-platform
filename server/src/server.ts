@@ -8,6 +8,8 @@ import helmet from "helmet";
 
 import authRoutes from "./routes/auth.routes.js";
 import propertyRoutes from "./routes/property.routes.js";
+// import inquiryRoutes from "./modules/inquiry/inquiry.routes.js";
+import router from "./routes/inquiry.routes.js";
 
 const app = express();
 
@@ -23,6 +25,7 @@ app.use(express.json());
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/inquiries", router);
 
 // Health check
 

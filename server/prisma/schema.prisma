@@ -23,6 +23,9 @@ model User {
 
   sessions RefreshSession[]
 
+  inquiriesSent     Inquiry[] @relation("InquirySender")
+inquiriesReceived Inquiry[] @relation("InquiryOwner")
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -69,6 +72,8 @@ model Property {
   location String
   address  String?
 
+  inquiries Inquiry[]
+
   propertyType PropertyType
   bedrooms     Int
   bathrooms    Int
@@ -104,4 +109,32 @@ model PropertyImage {
   createdAt DateTime @default(now())
 
   @@index([propertyId])
+}
+
+enum InquiryStatus {
+  PENDING
+  CONTACTED
+  CLOSED
+}
+
+model Inquiry {
+  id         String        @id @default(uuid())
+  userId     String
+  propertyId String
+  ownerId    String
+  message    String        @db.VarChar(1000)
+  phone      String?       @db.VarChar(20)
+  status     InquiryStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User     @relation("InquirySender", fields: [userId], references: [id], onDelete: Cascade)
+  owner    User     @relation("InquiryOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([userId, createdAt])
+  @@index([ownerId, createdAt])
+  @@index([propertyId, createdAt])
 }
