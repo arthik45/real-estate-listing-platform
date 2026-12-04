@@ -84,6 +84,15 @@ export const getPropertyById = async (
     }
 };
 
+export const getMyProperties = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const properties = await propertyService.getPropertiesByOwner(req.user!.id);
+        res.status(200).json({ success: true, data: properties });
+    } catch (error) {
+        next(error);
+    }
+};
+
 // UPDATE PROPERTY
 export const updateProperty = async (
     req: Request,

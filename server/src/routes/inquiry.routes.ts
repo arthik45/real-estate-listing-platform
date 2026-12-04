@@ -1,7 +1,7 @@
 
 import { Router } from "express";
 
-import { createInquiryController } from "../controllers/inquiry.controller.js";
+import { createInquiryController, getMyInquiriesController } from "../controllers/inquiry.controller.js";
 import { authenticate } from "../middleware/auth.middleware.js";
 import { inquiryRateLimiter } from "../middleware/rateLimit.middleware.js";
 
@@ -60,5 +60,7 @@ router.post(
     inquiryRateLimiter,
     createInquiryController
 );
+
+router.get("/mine", authenticate, getMyInquiriesController);
 
 export default router;

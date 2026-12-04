@@ -27,6 +27,8 @@ const router = Router();
  */
 router.get("/", propertyController.getAllProperties);
 
+router.get("/mine", authenticate, propertyController.getMyProperties);
+
 /**
  * @swagger
  * /api/properties/{id}:

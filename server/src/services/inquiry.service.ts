@@ -58,3 +58,13 @@ export const createInquiry = async (
 
     return inquiry;
 };
+
+export const getInquiriesForOwner = async (ownerId: string) =>
+    prisma.inquiry.findMany({
+        where: { ownerId },
+        orderBy: { createdAt: "desc" },
+        include: {
+            user: { select: { id: true, name: true, email: true } },
+            property: { select: { id: true, title: true, city: true, location: true } },
+        },
+    });

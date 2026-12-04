@@ -2,7 +2,7 @@
 import { Request, Response, NextFunction } from "express";
 // import { createInquiry } from "./inquiry.service.js";
 // import { createInquirySchema } from "./inquiry.validation.js";
-import { createInquiry } from "../services/inquiry.service.js";
+import { createInquiry, getInquiriesForOwner } from "../services/inquiry.service.js";
 import { createInquirySchema } from "../validators/inquiry.validation.js";
 
 export const createInquiryController = async (
@@ -43,6 +43,15 @@ export const createInquiryController = async (
             message: "Inquiry submitted successfully",
             data: inquiry,
         });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getMyInquiriesController = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const inquiries = await getInquiriesForOwner(req.user!.id);
+        return res.status(200).json({ success: true, data: inquiries });
     } catch (error) {
         next(error);
     }

@@ -135,6 +135,13 @@ export const getPropertyById = async (id: string) => {
     });
 };
 
+export const getPropertiesByOwner = async (ownerId: string) =>
+    prisma.property.findMany({
+        where: { ownerId },
+        orderBy: { createdAt: "desc" },
+        include: { images: { orderBy: { position: "asc" } } },
+    });
+
 // UPDATE OWN PROPERTY
 export const updateProperty = async (
     id: string,
